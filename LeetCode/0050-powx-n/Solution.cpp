@@ -1,15 +1,19 @@
 class Solution {
 public:
     double myPow(double x, int n) {
+        if(x==1) return 1;
+        if(n!=0 && x==0) return 0;
+        if(n==0 && x!=0) return 1;
         long long p=n;
-        bool negative =(p<0);
-        if (p<0) p=-p;
-        double ans=1;
-        while(p>0){
-            if(p%2==1) ans *= x;
-            x *= x;
-            p = p/2;
+        int sign=1;
+        if(p<0){
+            sign=-1;
+            p=-p;
         }
-        return negative ? 1/ans : ans;            
+        double half= myPow(x,p/2);
+        double ans= half*half;
+        if(p%2==1) ans*=x;
+        if(sign <0) return 1/ans;
+        return ans;
     }
 };
